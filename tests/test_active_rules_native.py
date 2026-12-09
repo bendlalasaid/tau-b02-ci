@@ -507,3 +507,15 @@ def test_engine_apply_records_the_shared_revision_then_status_serves_it(temp_dat
     finally:
         session.dispose()
         sender_policy.set_evaluator("apply", None)
+
+GUARD_ACCOUNT = "ab" * 48
+PROBE_GUARD_BASE = "always ( o26[t]:bv[24] = { 7 }:bv[24] )."
+PROBE_GUARDED = (
+    "always ( ( i12[t]:bv[384] = { #x" + GUARD_ACCOUNT + " }:bv[384] ) -> "
+    "( o26[t]:bv[24] = { 3 }:bv[24] ) )."
+)
+
+
+def test_probe_guarded_engine_text():
+    rows, live_text, plan = _record([PROBE_GUARD_BASE, PROBE_GUARDED])
+    raise AssertionError("GUARDED_TEXT=" + live_text)
